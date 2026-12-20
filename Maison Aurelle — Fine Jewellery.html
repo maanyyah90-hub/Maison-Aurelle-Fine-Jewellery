@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Maison Aurelle — Fine Jewellery</title>
+<meta name="claude:search" content="Maison Aurelle is a luxury jewellery e-commerce storefront. Browse diamond, gold, statement, everyday and bridal pieces, filter and search, quick-view products, and use a persistent bag and wishlist. Editorial ivory and champagne-gold design with animated hero, similar in spirit to Cartier or Tiffany sites.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg:#f7f1e6;--bg2:#ede3d0;--ink:#2a1c14;--mut:#7a6858;--gold:#b8934f;--gold2:#d9bd80;--blk:#120d0a;--glass:rgba(247,241,230,.6);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110d;--bg2:#241a14;--ink:#f1e8d8;--mut:#a89580;--glass:rgba(23,17,13,.6)}}
+:root[data-theme="dark"]{--bg:#17110d;--bg2:#241a14;--ink:#f1e8d8;--mut:#a89580;--glass:rgba(23,17,13,.6)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1.05}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+@media(hover:hover){body,button,a,input,select{cursor:none}}
+#cur,#cur2{position:fixed;top:0;left:0;pointer-events:none;z-index:999;border-radius:50%;display:none}
+#cur{width:7px;height:7px;background:var(--gold);margin:-3px}#cur2{width:38px;height:38px;border:1px solid var(--gold);margin:-19px;transition:width .3s,height .3s,margin .3s,background .3s}
+#cur2.h{width:64px;height:64px;margin:-32px;background:rgba(184,147,79,.15)}
+@media(hover:hover){#cur,#cur2{display:block}}
+#load{position:fixed;inset:0;background:var(--blk);z-index:1000;display:grid;place-items:center;color:var(--gold2);text-align:center}
+#load .serif{font-size:clamp(34px,7vw,64px);letter-spacing:.3em;display:flex;gap:.04em;justify-content:center}#load span{opacity:0;display:inline-block}
+#load small{letter-spacing:.5em;font-size:10px;display:block;margin-top:14px;opacity:.6}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:calc(18px + env(safe-area-inset-top,0px)) 5vw 18px;display:flex;align-items:center;justify-content:space-between;color:#f7f1e6;transition:background .5s,color .5s,padding .5s,box-shadow .5s}
+nav.s{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;box-shadow:0 1px 0 rgba(184,147,79,.3)}
+.logo{font:400 24px 'Cormorant Garamond',serif;letter-spacing:.3em}.logo b{color:var(--gold)}
+.links{display:flex;gap:34px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.links>div>a{position:relative;padding:8px 0;display:inline-block}.links>div>a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.links>div>a:hover:after{transform:scaleX(1);transform-origin:left}
+.mega{position:absolute;top:100%;left:50%;transform:translate(-50%,12px);background:var(--bg);color:var(--ink);padding:26px 34px;display:grid;grid-template-columns:repeat(5,auto);gap:30px;opacity:0;visibility:hidden;transition:.4s;box-shadow:0 30px 60px rgba(0,0,0,.18);border-top:1px solid var(--gold)}
+.links>div:hover .mega{opacity:1;visibility:visible;transform:translate(-50%,0)}.links>div{position:static}.mega a{display:block;padding:3px 0;color:var(--mut)}.mega a:hover{color:var(--gold)}.mega b{font:500 19px 'Cormorant Garamond',serif;color:var(--ink);display:block;letter-spacing:0;text-transform:none}
+.ic{display:flex;gap:18px;align-items:center}.ic button{position:relative;padding:4px}.bd{position:absolute;top:-4px;right:-6px;background:var(--gold);color:#fff;border-radius:50%;font-size:10px;width:16px;height:16px;line-height:16px;text-align:center}
+#bur{display:none}
+@media(max-width:900px){.links{position:fixed;inset:0;background:var(--blk);color:#f7f1e6;flex-direction:column;justify-content:center;align-items:center;font-size:20px;gap:22px;clip-path:circle(0 at 92% 5%);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}.links.o{clip-path:circle(150% at 92% 5%)}.mega{display:none}#bur{display:block;z-index:60}}
+.hero{height:100vh;min-height:600px;background:radial-gradient(ellipse at 70% 45%,#4a3320 0%,#1b120c 55%,#0b0705 100%);color:#f7f1e6;position:relative;overflow:hidden;display:flex;align-items:center;padding:0 5vw}
+.hero .art{position:absolute;right:2vw;top:50%;width:min(62vw,720px);transform:translateY(-50%);opacity:.95}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .tx{position:relative;max-width:640px;z-index:2}.eye{font-size:11px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold2);margin-bottom:22px}
+.hero h1{font-size:clamp(46px,8.5vw,120px);font-style:normal}.hero h1 i{color:var(--gold2)}.ln{overflow:hidden;display:block;padding-bottom:.08em}.ln>span{display:block}
+.hero p{margin:24px 0 36px;color:#d8c9b2;font-size:17px;max-width:420px}
+.btn{display:inline-block;padding:16px 34px;border:1px solid var(--gold);font-size:11px;letter-spacing:.25em;text-transform:uppercase;transition:background .4s,color .4s;margin:0 12px 12px 0;position:relative}
+.btn.f{background:var(--gold);color:#1b120c}.btn:hover{background:var(--gold2);color:#1b120c}
+.scroll{position:absolute;bottom:26px;left:50%;font-size:10px;letter-spacing:.4em;color:var(--gold2);writing-mode:vertical-rl;transform:translateX(-50%)}
+section{padding:clamp(70px,11vw,150px) 5vw}.hd{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:50px}
+.hd h2{font-size:clamp(36px,5.5vw,76px)}.hd h2 i{color:var(--gold)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.col{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(200px,26vw);gap:16px}
+.cc{position:relative;overflow:hidden;cursor:pointer;grid-column:span 2}.cc:nth-child(1){grid-column:span 3;grid-row:span 2}.cc:nth-child(2){grid-column:span 3}.cc:nth-child(5){grid-column:span 3;margin-top:-10%}.cc:nth-child(4){grid-column:span 3}
+.cc .im,.im{background:radial-gradient(circle at 50% 40%,hsl(var(--h,30) 40% 22%),hsl(var(--h,30) 30% 7%));display:grid;place-items:center}
+.cc .im{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}.cc:hover .im{transform:scale(1.1)}.cc svg.a,.im svg.a{width:80%;height:80%}
+.cc .lb{position:absolute;left:16px;bottom:16px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 20px;font:500 22px 'Cormorant Garamond',serif;transition:.4s}.cc:hover .lb{padding-right:34px;background:var(--gold2);color:#1b120c}
+.fl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.fl button,.fl select{border:1px solid var(--bg2);padding:9px 18px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;background:transparent;color:var(--ink);transition:.3s}.fl button.on,.fl button:hover{background:var(--ink);color:var(--bg)}.fl select option{background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 22px}
+.card{transition:transform .5s,box-shadow .5s;padding:0 0 18px;background:transparent}.card:hover{transform:translateY(-8px);box-shadow:0 30px 50px -20px rgba(60,35,10,.35);background:var(--bg2)}
+.card .im{aspect-ratio:4/5;position:relative;overflow:hidden}.card .im svg.a{transition:transform 1s cubic-bezier(.2,.8,.2,1)}.card:hover .im svg.a{transform:scale(1.12) rotate(-2deg)}
+.wh{position:absolute;top:12px;right:12px;color:#f7f1e6;z-index:2;padding:6px}.wh.on svg{fill:var(--gold2);stroke:var(--gold2)}.wh.pop svg{animation:pop .5s}@keyframes pop{40%{transform:scale(1.5)}}
+.more{position:absolute;left:0;right:0;bottom:0;display:flex;transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}.card:hover .more{transform:none}
+.more button{flex:1;padding:14px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}.more button:hover{background:var(--gold2)}
+@media(hover:none){.more{transform:none}}
+.meta{padding:16px 14px 0}.meta small{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}.meta h3{font-size:24px;margin:4px 0}.meta p{color:var(--mut)}.card .meta .d{font-size:12px;max-height:0;overflow:hidden;transition:max-height .6s,opacity .6s;opacity:0}.card:hover .d{max-height:60px;opacity:1}
+.story{display:grid;grid-template-columns:1fr 1fr;padding:0;background:var(--bg2)}.story .im{min-height:640px;position:relative;overflow:hidden}.story .im svg.a{width:90%;height:90%}
+.story .tx{padding:clamp(40px,8vw,120px) 6vw;align-self:center}.story h2{font-size:clamp(38px,5vw,70px);margin:14px 0 24px}.story h2 i{color:var(--gold)}
+.stats{display:flex;gap:40px;margin:34px 0;flex-wrap:wrap}.stats b{font:400 52px 'Cormorant Garamond',serif;color:var(--gold);display:block;line-height:1}.stats span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.acc{border-top:1px solid rgba(184,147,79,.4)}.acc>div{border-bottom:1px solid rgba(184,147,79,.4)}.acc button{width:100%;text-align:left;padding:16px 0;display:flex;justify-content:space-between;font:400 22px 'Cormorant Garamond',serif}.acc .b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}.acc .b>p{overflow:hidden;color:var(--mut)}.acc .open .b{grid-template-rows:1fr}.acc .open .b>p{padding-bottom:16px}.acc .pl{transition:transform .4s}.acc .open .pl{transform:rotate(45deg)}
+.lk{display:inline-block;border-bottom:1px solid var(--gold);padding-bottom:4px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;margin-top:12px}.lk:hover{color:var(--gold)}
+@media(max-width:800px){.story{grid-template-columns:1fr}.story .im{min-height:420px}.col{grid-auto-rows:44vw}.cc,.cc:nth-child(n){grid-column:span 3!important;margin:0;grid-row:auto!important}.cc:nth-child(1){grid-column:span 6!important}.hero .art{width:100vw;right:-20vw;opacity:.4}}
+.tst{background:var(--blk);color:#f7f1e6;text-align:center}.tst .q{font:italic 400 clamp(26px,4vw,52px)/1.25 'Cormorant Garamond',serif;max-width:900px;margin:24px auto;min-height:5.5em}.st{color:var(--gold2);letter-spacing:6px}.dots{display:flex;gap:10px;justify-content:center;margin-top:20px}.dots button{width:30px;height:2px;background:#6b5a48}.dots button.on{background:var(--gold2)}
+.nl{text-align:center;background:var(--bg2)}.nl h2{font-size:clamp(34px,5vw,64px);max-width:760px;margin:0 auto 14px}.nl form{display:flex;max-width:520px;margin:30px auto 8px;border-bottom:1px solid var(--ink)}.nl input{flex:1;background:transparent;border:0;padding:14px 4px;font:inherit;color:var(--ink);outline:0}.nl button{font-size:11px;letter-spacing:.25em;text-transform:uppercase}.msg{min-height:24px;font-size:13px}
+footer{background:var(--blk);color:#b8a68e;padding:70px 5vw 30px}.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:50px}footer h4{font:500 11px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}footer a{display:block;padding:2px 0}footer a:hover{color:var(--gold2)}footer .logo{color:#f7f1e6}.fb{border-top:1px solid #3a2e24;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px}
+@media(max-width:700px){.fg{grid-template-columns:1fr 1fr}}
+.ov{position:fixed;inset:0;background:rgba(18,13,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:80;opacity:0;visibility:hidden;transition:.5s}.ov.o{opacity:1;visibility:visible}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--bg);z-index:90;transform:translateX(100%);transition:transform .7s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;padding:calc(24px + env(safe-area-inset-top,0px)) 26px calc(24px + env(safe-area-inset-bottom,0px))}#dr.o{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dh h3{font-size:34px}#ci{flex:1;overflow:auto}.ci{display:grid;grid-template-columns:80px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--bg2);align-items:center}.ci .im{aspect-ratio:1}.ci h4{font:500 19px 'Cormorant Garamond',serif}.ci small{color:var(--mut)}
+.qt{display:inline-flex;align-items:center;border:1px solid var(--bg2)}.qt button{padding:6px 10px}.qt span{min-width:26px;text-align:center}
+.tot{display:flex;justify-content:space-between;font:400 26px 'Cormorant Garamond',serif;padding:16px 0}
+#qv{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:3vw;opacity:0;visibility:hidden;transition:.5s}#qv.o{opacity:1;visibility:visible}
+#qv .bx{background:var(--bg);max-width:1000px;width:100%;max-height:94vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;transform:translateY(40px) scale(.97);transition:.6s cubic-bezier(.2,.8,.2,1);position:relative}#qv.o .bx{transform:none}
+#qv .g .im{aspect-ratio:1;min-height:300px}.th{display:flex;gap:8px;padding:8px}.th .im{width:70px;height:70px;border:1px solid transparent;cursor:pointer}.th .im.on{border-color:var(--gold)}.th svg{width:100%;height:100%}
+#qv .in{padding:34px}#qv h3{font-size:42px;margin:6px 0 8px}.opt{margin:16px 0 4px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}.ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ch button{border:1px solid var(--bg2);padding:7px 14px;font-size:12px}.ch button.on{border-color:var(--gold);background:var(--gold);color:#1b120c}
+.cl{position:absolute;top:12px;right:12px;z-index:3;background:var(--glass);border-radius:50%;padding:8px}
+.rel{display:flex;gap:10px;margin-top:18px}.rel div{flex:1;cursor:pointer;font-size:11px}.rel .im{aspect-ratio:1;margin-bottom:4px}
+@media(max-width:800px){#qv .bx{grid-template-columns:1fr}}
+#sr{position:fixed;inset:0;background:var(--bg);z-index:92;padding:90px 6vw 30px;transform:translateY(-100%);transition:transform .7s cubic-bezier(.7,0,.2,1);overflow:auto}#sr.o{transform:none}#sr input{width:100%;font:400 clamp(30px,6vw,70px) 'Cormorant Garamond',serif;background:transparent;border:0;border-bottom:1px solid var(--gold);color:var(--ink);outline:0;padding:10px 0}
+.sri{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bg2);cursor:pointer}.sri .im{width:56px;height:56px}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:14px 26px;z-index:120;font-size:12px;letter-spacing:.15em;text-transform:uppercase;transition:transform .6s cubic-bezier(.2,.8,.2,1)}#toast.o{transform:translate(-50%,0)}
+.vw{position:relative;aspect-ratio:1;min-height:320px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fcf8ee,#eadfc6 75%);color:#2a1c14;user-select:none;-webkit-user-select:none}
+.vw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .9s}.vw.d canvas{cursor:grabbing}
+.vl{position:absolute;top:14px;left:16px;font-size:10px;letter-spacing:.35em;border:1px solid var(--gold);padding:5px 10px;color:#7a5a24;pointer-events:none}
+.vs{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#7a5a24;pointer-events:none;transition:opacity .6s}
+.vs i{width:54px;height:54px;border:1px solid var(--gold);border-radius:50%;position:relative;animation:vp 2.4s infinite}.vs i:after{content:"";position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--gold);animation:vm 2.4s infinite ease-in-out}
+@keyframes vp{50%{transform:scale(1.12);opacity:.6}}@keyframes vm{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}.vw.used .vs{opacity:0}
+.vc{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}.vc button{width:38px;height:38px;border-radius:50%;background:rgba(255,250,238,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--gold);color:#5a4020;font-size:16px;transition:.3s}.vc button:hover,.vc button.on{background:var(--gold);color:#fff}
+.vn{position:absolute;left:16px;bottom:14px;font:500 18px 'Cormorant Garamond',serif;color:#3a2a1c;pointer-events:none}
+.vsp{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .3s}.vsp:after{content:"";width:34px;height:34px;border:2px solid var(--gold);border-top-color:transparent;border-radius:50%;animation:sp .9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.vw.ld .vsp{opacity:1}
+.hsl{position:absolute;inset:0;pointer-events:none}.hs{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px;pointer-events:auto;transition:opacity .3s}.hs i{display:block;width:100%;height:100%;border-radius:50%;background:rgba(255,250,238,.85);border:1px solid var(--gold);animation:hp 2s infinite;position:relative}.hs i:after{content:"+";position:absolute;inset:0;text-align:center;line-height:20px;color:#7a5a24}@keyframes hp{50%{box-shadow:0 0 0 8px rgba(184,147,79,.2)}}
+.vt{position:absolute;left:0;top:0;width:210px;background:rgba(255,250,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 14px;font-size:12px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .3s;border-top:1px solid var(--gold)}.vt b{display:block;font:500 17px 'Cormorant Garamond',serif}
+.vw.fs{position:fixed;inset:0;z-index:200;aspect-ratio:auto;min-height:0}.fbk{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:12px}.fbk svg{width:70%}
+.th button{border:1px solid var(--bg2);padding:7px 16px;font-size:11px;letter-spacing:.15em;text-transform:uppercase}.th button.on{border-color:var(--gold);background:var(--gold);color:#1b120c}.t3{position:absolute;top:14px;left:12px;font-size:9px;letter-spacing:.25em;border:1px solid var(--gold2);color:var(--gold2);padding:2px 7px}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="g-y" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9e"/><stop offset=".5" stop-color="#b8934f"/><stop offset="1" stop-color="#e8cb88"/></linearGradient>
+<linearGradient id="g-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4cdb8"/><stop offset=".5" stop-color="#b9755a"/><stop offset="1" stop-color="#edb99f"/></linearGradient>
+<linearGradient id="g-w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#9ea3a8"/><stop offset="1" stop-color="#e9ecee"/></linearGradient>
+<linearGradient id="dia" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#bfe3f5"/><stop offset="1" stop-color="#fff"/></linearGradient></defs></svg>
+<div id="cur"></div><div id="cur2"></div>
+<div id="load"><div><div class="serif" id="ll"></div><small>FINE JEWELLERY · EST. 1962</small></div></div>
+<nav id="nv"><a href="#top" class="logo">AURELLE<b>.</b></a>
+<div class="links" id="lk"><div><a href="#top">Home</a></div><div><a href="#collections">Collections</a><div class="mega" id="mg"></div></div><div><a href="#shop" data-na>New Arrivals</a></div><div><a href="#story">Our Story</a></div><div><a href="#contact">Contact</a></div></div>
+<div class="ic"><button id="bs" aria-label="Search"></button><button id="bw" aria-label="Wishlist"></button><button id="bb" aria-label="Bag"></button><button id="bur" aria-label="Menu"></button></div></nav>
+
+<header class="hero" id="top"><div class="art" id="ha"></div><canvas id="pc"></canvas>
+<div class="tx"><div class="eye hi">Maison Aurelle · Haute Joaillerie</div>
+<h1><span class="ln"><span class="hi">Elegance,</span></span><span class="ln"><span class="hi"><i>Crafted</i> to</span></span><span class="ln"><span class="hi">Last.</span></span></h1>
+<p class="hi">Discover jewellery that tells your story.</p>
+<div class="hi"><a href="#shop" class="btn f mag">Explore Collection</a><a href="#story" class="btn mag">Discover Our Story</a></div></div><div class="scroll">SCROLL</div></header>
+
+<section id="collections"><div class="hd rv"><h2>Five <i>worlds</i> of<br>light &amp; gold</h2><p style="max-width:340px;color:var(--mut)">Each collection is conceived at the bench by our master artisans, in conversation with the stone.</p></div><div class="col" id="cg"></div></section>
+
+<section id="shop" style="background:var(--bg2)"><div class="hd rv"><h2>The <i>Edit</i></h2><div class="fl" id="fl"></div></div><div class="grid" id="pg"></div></section>
+
+<section class="story" id="story"><div class="im" id="si" style="--h:36"></div><div class="tx rv"><div class="eye" style="color:var(--gold)">Since 1962</div><h2>More Than Jewellery.<br><i>A Legacy of Elegance.</i></h2>
+<p style="color:var(--mut)">Three generations of goldsmiths, one belief: a jewel should outlive the moment it marks. Every piece is shaped, set and polished by hand in our Jaipur and Antwerp ateliers.</p>
+<div class="stats"><div><b data-n="60">0</b><span>Years of heritage</span></div><div><b data-n="48">0</b><span>Master artisans</span></div><div><b data-n="12000">0</b><span>Heirlooms made</span></div></div>
+<div class="acc" id="ac"></div><a href="#story" class="lk">Discover Our Story</a></div></section>
+
+<section class="tst"><div class="eye">Kind words</div><div class="st" id="ts"></div><div class="q" id="tq"></div><div id="ta" style="letter-spacing:.25em;font-size:11px;text-transform:uppercase;color:var(--gold2)"></div><div class="dots" id="td"></div></section>
+
+<section class="nl" id="contact"><h2 class="rv">Be the First to Discover Something Beautiful.</h2><p style="color:var(--mut)">Private previews, atelier notes and early access to new collections.</p>
+<form id="nf" novalidate><input id="em" type="email" placeholder="Your email address" aria-label="Email"><button class="mag">Subscribe →</button></form><div class="msg" id="nm"></div></section>
+
+<footer><div class="fg"><div><div class="logo">AURELLE<b style="color:var(--gold)">.</b></div><p style="margin-top:14px;max-width:280px">Fine jewellery, crafted to last. Complimentary insured shipping &amp; 30-day returns.</p></div>
+<div><h4>Explore</h4><a href="#collections">Collections</a><a href="#shop">New Arrivals</a><a href="#story">Our Story</a></div><div><h4>Care</h4><a href="#contact">Contact</a><a href="#contact">Shipping</a><a href="#contact">Ring sizing</a><a href="#contact">Jewellery care</a></div><div><h4>Follow</h4><a href="#top">Instagram</a><a href="#top">Pinterest</a><a href="#top">YouTube</a></div></div>
+<div class="fb"><span>© 2026 Maison Aurelle. A hackathon concept.</span><span><a href="#top" style="display:inline;margin-right:18px">Privacy Policy</a><a href="#top" style="display:inline">Terms &amp; Conditions</a></span></div></footer>
+
+<div class="ov" id="ov"></div>
+<aside id="dr"><div class="dh"><h3>Your Bag</h3><button id="dx" aria-label="Close"></button></div><div id="ci"></div><div class="tot"><span>Total</span><span id="ct"></span></div><button class="btn f" style="width:100%;text-align:center;margin:0" id="co">Checkout</button></aside>
+<div id="sr"><button id="sx" style="position:absolute;top:30px;right:6vw" aria-label="Close"></button><input id="si2" placeholder="Search jewellery…" aria-label="Search"><div id="so" style="margin-top:20px"></div></div>
+<div id="qv"><div class="bx" id="qb"></div></div><div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const P_={bag:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.500-7 10-7 10z"/>',x:'<path d="M5 5l14 14M19 5L5 19"/>',menu:'<path d="M4 8h16M4 16h16"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',chk:'<path d="M5 12l5 5 9-10"/>'};
+const I=n=>`<svg class="i" viewBox="0 0 24 24">${P_[n]}</svg>`;
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const CATS=['Diamond Collection','Gold Essentials','Statement Pieces','Everyday Elegance','Bridal Collection'],HUE=[200,36,340,28,18];
+const P=[[1,'Aurora Solitaire Ring',0,4850,'ring','1.02 ct round brilliant diamond in a hand-finished four-claw setting. GIA certified, VS1 clarity.'],
+[2,'Lumière Rivière Necklace',0,7200,'necklace','Graduated brilliant diamonds totalling 3.4 ct, set in a fluid line that moves like water.'],
+[3,'Étoile Drop Earrings',0,2950,'earrings','Pavé diamond studs with pear-cut drops, for evenings that call for sparkle.'],
+[4,'Soleil Signet Ring',1,1290,'ring','A softly domed signet in solid 18k gold, ready for your monogram.'],
+[5,'Cordon Gold Bracelet',1,1680,'bracelet','Hand-linked 18k gold chain with a sculpted clasp. Worn alone or stacked.'],
+[6,'Halo Pendant',1,980,'pendant','A fine gold chain holding a single polished disc, engraved on request.'],
+[7,'Empress Cuff',2,3400,'bracelet','A bold sculptural cuff pavé-set with diamonds across its crest.'],
+[8,'Cascade Chandelier Earrings',2,3980,'earrings','Tiered gold and diamond drops that catch every flicker of light.'],
+[9,'Dew Everyday Studs',3,640,'earrings','Petite bezel-set diamonds. Light enough to forget, lovely enough to be noticed.'],
+[10,'Thread Chain Pendant',3,720,'pendant','A weightless pendant on a 40 cm chain, made for layering daily.'],
+[11,'Vow Eternity Band',4,2650,'ring','Channel-set diamonds encircling the finger, a promise without end.'],
+[12,'Belle Bridal Necklace',4,5400,'necklace','Sweeping diamond festoon with a central pear drop, designed for the aisle.']].map(a=>({id:a[0],n:a[1],c:a[2],p:a[3],t:a[4],d:a[5]}));
+const MET={y:['18k Yellow Gold',0],r:['18k Rose Gold',0],w:['18k White Gold',150]};
+const SZ={ring:['5','6','7','8','9'],bracelet:['S','M','L'],necklace:['16"','18"','20"'],pendant:['16"','18"'],earrings:[]};
+const fmt=n=>'$'+n.toLocaleString('en-US');
+function art(t,m='y',v=0){const g=`url(#g-${m})`,K=`fill="none" stroke="${g}"`,D='fill="url(#dia)" stroke="#fff" stroke-opacity=".6"';let s='';
+const gem=(x,y,r=20)=>`<polygon ${D} points="${x-r},${y-r*.4} ${x-r*.5},${y-r*.8} ${x+r*.5},${y-r*.8} ${x+r},${y-r*.4} ${x},${y+r}"/><path d="M${x-r},${y-r*.4}H${x+r}M${x-r*.5},${y-r*.8}L${x},${y+r}L${x+r*.5},${y-r*.8}" stroke="#9fd0e8" fill="none" stroke-width=".8"/>`;
+if(t=='ring')s=`<ellipse cx="200" cy="300" rx="88" ry="98" ${K} stroke-width="15"/><path d="M200 205l-30-45h60z" fill="${g}"/>${gem(200,170,42)}`;
+if(t=='necklace'){s=`<path d="M50 110Q200 430 350 110" ${K} stroke-width="3"/>`;for(let i=1;i<10;i++){const u=i/10,x=50+300*u,y=(1-u)*(1-u)*110+2*u*(1-u)*430+u*u*110;s+=`<circle cx="${x}" cy="${y}" r="${i>3&&i<7?5:3}" fill="url(#dia)"/>`}s+=gem(200,292,30)}
+if(t=='earrings')s=[140,260].map(x=>`<path d="M${x} 90v70" ${K} stroke-width="3"/><circle cx="${x}" cy="175" r="16" ${K} stroke-width="5"/>${gem(x,250,34)}`).join('');
+if(t=='bracelet'){s=`<ellipse cx="200" cy="260" rx="150" ry="74" ${K} stroke-width="16"/>`;for(let i=0;i<9;i++){const a=Math.PI*(.12+i*.095*1.1);s+=`<circle cx="${200+150*Math.cos(a)}" cy="${260+74*Math.sin(a)}" r="7" fill="url(#dia)"/>`}}
+if(t=='pendant')s=`<path d="M110 90L200 300L290 90" ${K} stroke-width="3"/><circle cx="200" cy="330" r="48" fill="${g}"/><circle cx="200" cy="330" r="36" ${K} stroke-width="1.5" stroke="#fff" stroke-opacity=".5"/>${gem(200,330,18)}`;
+return `<svg class="a" viewBox="0 0 400 400"><g transform="translate(200 220) rotate(${v*7}) scale(${1+v*.1}) translate(-200 -220)">${s}</g></svg>`}
+const bg=h=>`style="--h:${h}"`;
+let cart=ld('cart',[]),wish=ld('wish',[]),F={c:-1,s:'f',q:''},qv=null;
+const price=(p,m)=>p.p+MET[m][1];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('o');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('o'),2200)};
+// icons
+$('#bs').innerHTML=I('search');$('#bw').innerHTML=I('heart')+'<span class="bd" id="wn"></span>';$('#bb').innerHTML=I('bag')+'<span class="bd" id="cn"></span>';$('#bur').innerHTML=I('menu');$('#dx').innerHTML=I('x');$('#sx').innerHTML=I('x');
+$('#mg').innerHTML=CATS.map((c,i)=>`<div><b>${c.split(' ')[0]}</b>${P.filter(p=>p.c==i).map(p=>`<a href="#shop" data-f="${i}">${p.t}s</a>`).filter((x,j,a)=>a.indexOf(x)==j).join('')}</div>`).join('');
+$('#ha').innerHTML=art('necklace','y').replace('class="a"','style="width:100%;filter:drop-shadow(0 0 40px rgba(217,189,128,.35))"');
+$('#si').innerHTML=art('bracelet','r',1);
+// collections
+$('#cg').innerHTML=CATS.map((c,i)=>{const p=P.find(x=>x.c==i);return `<div class="cc rv" data-f="${i}"><div class="im" ${bg(HUE[i])}>${art(p.t,['y','y','w','r','w'][i],i%3)}</div><div class="lb">${c}</div></div>`}).join('');
+// filters + grid
+function rf(){$('#fl').innerHTML=['All',...CATS.map(c=>c.split(' ')[0])].map((c,i)=>`<button data-f="${i-1}" class="${F.c==i-1?'on':''}">${c}</button>`).join('')+`<select id="so2" aria-label="Sort"><option value="f">Featured</option><option value="l">Price: low</option><option value="h">Price: high</option></select>`;$('#so2').value=F.s}
+function rg(){let a=P.filter(p=>(F.c<0||p.c==F.c)&&(p.n+CATS[p.c]+p.t).toLowerCase().includes(F.q));if(F.s=='l')a.sort((x,y)=>x.p-y.p);if(F.s=='h')a.sort((x,y)=>y.p-x.p);
+$('#pg').innerHTML=a.map(p=>`<article class="card" data-id="${p.id}"><div class="im" ${bg(HUE[p.c])}>${art(p.t,p.c==1?'y':p.c==4||p.c==0?'w':'r')}<span class="t3">360°</span><button class="wh ${wish.includes(p.id)?'on':''}" data-w="${p.id}" aria-label="Wishlist">${I('heart')}</button><div class="more"><button data-q="${p.id}">Quick view</button><button data-a="${p.id}">Add to bag</button></div></div><div class="meta"><small>${CATS[p.c]}</small><h3>${p.n}</h3><p>${fmt(p.p)}</p><p class="d">${p.d}</p></div></article>`).join('')||'<p>No pieces match your search.</p>';
+gsap.from('#pg .card',{y:30,opacity:0,stagger:.06,duration:.7,ease:'power3.out'})}
+rf();rg();
+// cart
+function rc(){const n=cart.reduce((s,i)=>s+i.q,0);$('#cn').textContent=n;$('#cn').style.display=n?'':'none';$('#wn').textContent=wish.length;$('#wn').style.display=wish.length?'':'none';
+$('#ci').innerHTML=cart.length?cart.map((it,k)=>{const p=P[it.id-1];return `<div class="ci"><div class="im" ${bg(HUE[p.c])}>${art(p.t,it.m)}</div><div><h4>${p.n}</h4><small>${MET[it.m][0]}${it.s?' · '+it.s:''}</small><br><div class="qt"><button data-cm="${k}">${I('minus')}</button><span>${it.q}</span><button data-cp="${k}">${I('plus')}</button></div></div><div>${fmt(price(p,it.m)*it.q)}</div></div>`}).join(''):'<p style="color:var(--mut);padding:30px 0">Your bag is empty.</p>';
+$('#ct').textContent=fmt(cart.reduce((s,i)=>s+price(P[i.id-1],i.m)*i.q,0));sv('cart',cart);sv('wish',wish)}
+function add(id,m,s,q=1){const p=P[id-1],sz=s===undefined?(SZ[p.t][0]||''):s,f=cart.find(i=>i.id==id&&i.m==m&&i.s==sz);f?f.q+=q:cart.push({id,m,s:sz,q});rc();gsap.fromTo('#bb',{scale:1.5},{scale:1,duration:.6,ease:'elastic.out(1,.4)'});toast(p.n+' added to bag')}
+const open=(e,o)=>{$(e).classList.toggle('o',o);$('#ov').classList.toggle('o',o&&e!='#qv')};
+// quick view
+function rq(){rq0();$('#vh').appendChild(V.el);V.sync()}
+function rq0(){const p=P[qv.id-1],rel=P.filter(x=>x.id!=p.id&&x.c==p.c||x.t==p.t&&x.id!=p.id).slice(0,3);
+$('#qb').innerHTML=`<button class="cl" id="qx">${I('x')}</button><div class="g"><div id="vh"></div><div class="th">${[['front','Front'],['side','Side'],['close','Close-up']].map(v=>`<button data-v="${v[0]}" class="${qv.v==v[0]?'on':''}">${v[1]}</button>`).join('')}</div></div>
+<div class="in"><small style="color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:10px">${CATS[p.c]}</small><h3>${p.n}</h3><div class="serif" style="font-size:30px">${fmt(price(p,qv.m))}</div><p style="color:#5f8f5f;font-size:12px">● In stock · ships in 2 days</p><p style="margin:12px 0;color:var(--mut)">${p.d}</p>
+<div class="opt">Material</div><div class="ch">${Object.entries(MET).map(([k,v])=>`<button data-m="${k}" class="${qv.m==k?'on':''}">${v[0]}</button>`).join('')}</div>
+${SZ[p.t].length?`<div class="opt">Size</div><div class="ch">${SZ[p.t].map(s=>`<button data-s="${s}" class="${qv.s==s?'on':''}">${s}</button>`).join('')}</div>`:''}
+<div class="opt">Quantity</div><div class="qt"><button data-qm>${I('minus')}</button><span>${qv.q}</span><button data-qp>${I('plus')}</button></div>
+<div style="margin-top:22px"><button class="btn f" id="qa" style="margin:0;min-width:200px">Add to Bag</button><button class="wh ${wish.includes(p.id)?'on':''}" data-w="${p.id}" style="position:static;color:var(--ink)">${I('heart')}</button></div>
+<div class="rel">${rel.map(x=>`<div data-q="${x.id}"><div class="im" ${bg(HUE[x.c])}>${art(x.t,'y')}</div>${x.n}</div>`).join('')}</div></div>`}
+function oq(id,m){const p=P[id-1];qv={id,m:m||'y',s:SZ[p.t][0]||'',q:1,v:'front'};V.set(p,qv.m);rq();open('#qv',1);$('#ov').classList.add('o');V.sync()}
+// search
+function rs(){const q=$('#si2').value.toLowerCase();$('#so').innerHTML=P.filter(p=>q&&(p.n+CATS[p.c]+p.t).toLowerCase().includes(q)).map(p=>`<div class="sri" data-q="${p.id}"><div class="im" ${bg(HUE[p.c])}>${art(p.t)}</div><div><div class="serif" style="font-size:22px">${p.n}</div><small>${CATS[p.c]} · ${fmt(p.p)}</small></div></div>`).join('')}
+// ===== 360° 3D viewer (Three.js, procedural models) =====
+const V=(()=>{const el=document.createElement('div');el.className='vw';
+el.innerHTML='<canvas></canvas><div class="vl">360° VIEW</div><div class="vs"><i></i>Drag to Rotate</div><div class="vsp"></div><div class="vn"></div><div class="vc"><button data-c="a" class="on" title="Auto-rotate">⟳</button><button data-c="i" title="Zoom in">+</button><button data-c="o" title="Zoom out">−</button><button data-c="r" title="Reset view">↺</button><button data-c="f" title="Fullscreen">⛶</button></div><div class="hsl"></div><div class="vt"></div>';
+const cv=el.firstChild,hl=el.querySelector('.hsl'),tp=el.querySelector('.vt'),TP=Math.PI*2,cl=x=>Math.max(.8,Math.min(3.2,x));
+const S={rot:0,rt:0,z:1,zt:1,f:0,ft:0,vel:0,auto:1,idle:0,ai:-1,pin:0,drag:0,ok:!!window.THREE,hs:[],ms:[]};let R,sc,cam,outer,model,sh,cen,gp,fb;
+const MC={y:0xe3bb62,r:0xe2a58b,w:0xeef0f2};let dia,gold,gem;
+if(S.ok)try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+sc=new THREE.Scene();cam=new THREE.PerspectiveCamera(28,1,.1,50);
+const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#fff8e8');g.addColorStop(.55,'#9a8566');g.addColorStop(1,'#3a2a1c');x.fillStyle=g;x.fillRect(0,0,512,256);x.fillStyle='#fff';[30,150,290,420].forEach(a=>x.fillRect(a,25,40,110));x.fillStyle='#ffd9a0';x.fillRect(220,60,16,70);
+const t=new THREE.CanvasTexture(c);t.mapping=THREE.EquirectangularReflectionMapping;sc.environment=new THREE.PMREMGenerator(R).fromEquirectangular(t).texture;
+const dl=new THREE.DirectionalLight(0xffffff,1.2);dl.position.set(3,5,4);sc.add(dl,new THREE.AmbientLight(0xfff0d8,.4));outer=new THREE.Group();sc.add(outer);
+const sx=document.createElement('canvas');sx.width=sx.height=128;const q=sx.getContext('2d'),rg=q.createRadialGradient(64,64,0,64,64,64);rg.addColorStop(0,'rgba(50,30,10,.55)');rg.addColorStop(1,'rgba(50,30,10,0)');q.fillStyle=rg;q.fillRect(0,0,128,128);
+sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sx),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sc.add(sh);
+dia=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.1,roughness:0,flatShading:true,envMapIntensity:3.2,side:THREE.DoubleSide});
+gold=()=>{const m=new THREE.MeshStandardMaterial({color:MC.y,metalness:1,roughness:.16,envMapIntensity:1.3});S.ms.push(m);return m};
+gem=(r,sy=1)=>{const m=new THREE.Mesh(new THREE.LatheGeometry([[0,-.95],[.55,-.2],[1,0],[1,.08],[.62,.42],[0,.42]].map(a=>new THREE.Vector2(a[0]*r,a[1]*r)),12),dia);m.scale.y=sy;return m};
+}catch(e){S.ok=0}
+if(!S.ok){fb=document.createElement('div');fb.className='fbk';el.appendChild(fb)}
+const tube=(pts,r=.03)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),100,r,8),gold());
+const B=S.ok?{
+ring(g){g.add(new THREE.Mesh(new THREE.TorusGeometry(1,.13,20,80),gold()));const s=gem(.45);s.position.y=1.28;g.add(s);for(let i=0;i<4;i++){const a=i*Math.PI/2+.8,c=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,.4,8),gold());c.position.set(Math.cos(a)*.3,1.18,Math.sin(a)*.3);c.rotation.set(Math.sin(a)*.25,0,-Math.cos(a)*.25);g.add(c)}return[['Round brilliant diamond','Hand-selected 1.02 ct stone with 57 precision facets.',[0,1.35,0]],['Four-claw setting','Slender claws lift the stone to catch maximum light.',[.3,1.15,.3]],['Hallmark','18k gold, stamped 750 inside the band.',[0,-1,.15]]]},
+earrings(g){[-1,1].forEach(k=>{const h=new THREE.Mesh(new THREE.TorusGeometry(.14,.03,10,30),gold());h.position.set(k*.9,.95,0);const s=gem(.12);s.position.set(k*.9,.95,0);const w=tube([new THREE.Vector3(k*.9,.85,0),new THREE.Vector3(k*.9,.4,0)]);const t=gem(.3,1.4);t.position.set(k*.9,.1,0);g.add(h,s,w,t)});return[['Pear-cut drop','Faceted drop suspended to move with every step.',[.9,.1,0]],['Pavé stud','Micro-set diamonds, each secured by hand.',[.9,.95,0]]]},
+necklace(g){const p=[];for(let i=0;i<=24;i++){const u=i/12-1;p.push(new THREE.Vector3(u*1.6,.9-1.9*(1-u*u),.6*(1-u*u)))}g.add(tube(p));for(let i=3;i<24;i+=3){const b=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),dia);b.position.copy(p[i]);g.add(b)}const s=gem(.35);s.position.set(0,-1.2,.6);g.add(s);return[['Pendant diamond','A 0.8 ct pear stone, the quiet centre of the piece.',[0,-1.2,.6]],['Diamond rivière','Graduated stones linked in a fluid, flexible line.',[p[6].x,p[6].y,p[6].z]],['Clasp','Secure lobster clasp, finished by hand.',[1.6,.9,0]]]},
+bracelet(g){const b=new THREE.Mesh(new THREE.TorusGeometry(1.1,.1,16,80),gold());b.rotation.x=Math.PI/2;g.add(b);for(let i=0;i<14;i++){const a=i/14*TP,s=gem(.12);s.position.set(Math.cos(a)*1.1,.1,Math.sin(a)*1.1);g.add(s)}g.rotation.x=.5;return[['Pavé diamonds','Fourteen brilliants set flush along the crest.',[1.1,.12,0]],['Polished band','Mirror-finished solid gold, comfortable all day.',[-1.1,0,0]]]},
+pendant(g){g.add(tube([[-.9,1.5],[-.45,.7],[0,-.1],[.45,.7],[.9,1.5]].map(a=>new THREE.Vector3(a[0],a[1],0))));const d=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.09,48),gold());d.rotation.x=Math.PI/2;d.position.y=-.65;const r=new THREE.Mesh(new THREE.TorusGeometry(.38,.012,8,60),gold());r.position.set(0,-.65,.05);const s=gem(.17);s.position.set(0,-.62,.12);s.rotation.x=Math.PI/2;const bl=new THREE.Mesh(new THREE.TorusGeometry(.07,.02,8,20),gold());bl.position.y=-.05;g.add(d,r,s,bl);return[['Centre diamond','A bezel-set brilliant that sits flush with the disc.',[0,-.62,.15]],['Engraving','Reverse side engraved with your initials or date.',[.38,-.65,.06]],['Bail','Smooth bail lets the disc hang flat and true.',[0,-.05,0]]]}}:{};
+const cap=()=>{if(S.p)el.querySelector('.vn').textContent=S.p.n+' · '+MET[qv?qv.m:'y'][0]};
+function apply(m){S.ms.forEach(x=>x.color.setHex(MC[m]));cap()}
+function set(p,m){S.p=p;S.vel=0;S.ai=-1;S.pin=0;S.auto=1;el.querySelector('[data-c=a]').classList.add('on');
+if(!S.ok){fb.innerHTML=art(p.t,m)+'<small>3D preview unavailable on this device</small>';cap();return}
+if(model)outer.remove(model);S.ms=[];S.hs=[];hl.innerHTML='';model=new THREE.Group();const inner=new THREE.Group();model.add(inner);const H=B[p.t](inner);outer.add(model);
+outer.rotation.set(0,0,0);outer.updateMatrixWorld(true);const sz=new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()),k=3.1/Math.max(sz.x,sz.y,sz.z);model.scale.setScalar(k);outer.updateMatrixWorld(true);cen=new THREE.Box3().setFromObject(model).getCenter(new THREE.Vector3());
+S.hs=H.map((h,i)=>{const a=new THREE.Object3D();a.position.set(...h[2]);inner.add(a);const b=document.createElement('button');b.className='hs';b.dataset.i=i;b.setAttribute('aria-label',h[0]);b.innerHTML='<i></i>';hl.appendChild(b);return{t:h[0],d:h[1],a,b}});
+outer.updateMatrixWorld(true);gp=S.hs[0].a.getWorldPosition(new THREE.Vector3());const w=Math.max(sz.x,sz.z)*k*1.5;sh.scale.set(w,w,1);S.sy=sz.y*k/2;
+S.rot=-1.4;S.rt=0;S.z=S.zt=1;S.f=S.ft=0;S.idle=performance.now();apply(m);
+cv.style.opacity=0;el.classList.add('ld');setTimeout(()=>{cv.style.opacity=1;el.classList.remove('ld')},550)}
+const v3=S.ok?new THREE.Vector3():0;
+function loop(){requestAnimationFrame(loop);if(!S.ok||!model||!$('#qv').classList.contains('o'))return;
+const w=el.clientWidth,h=el.clientHeight;if(!w)return;if(S.w!=w||S.h!=h){S.w=w;S.h=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const now=performance.now();if(!S.drag){if(Math.abs(S.vel)>.0004){S.rt+=S.vel;S.vel*=.94}else if(S.auto&&now-S.idle>2200)S.rt+=.007}
+S.rot+=(S.rt-S.rot)*.1;S.z+=(S.zt-S.z)*.1;S.f+=(S.ft-S.f)*.08;outer.rotation.y=S.rot;
+model.position.set(-cen.x*(1-S.f)-gp.x*S.f,-cen.y*(1-S.f)-gp.y*S.f,-cen.z*(1-S.f)-gp.z*S.f);
+const d=8/S.z;cam.position.set(0,d*.14,d);cam.lookAt(0,0,0);sh.position.y=-S.sy-.1;sh.material.opacity=1-S.f;
+outer.updateMatrixWorld(true);R.render(sc,cam);
+S.hs.forEach((o,i)=>{o.a.getWorldPosition(v3);const fr=v3.z>-.3;v3.project(cam);const x=(v3.x+1)/2*w,y=(1-v3.y)/2*h;o.b.style.transform=`translate(${x}px,${y}px)`;o.b.style.opacity=fr?1:0;o.b.style.pointerEvents=fr?'auto':'none';
+if(i==S.ai&&fr){tp.innerHTML=`<b>${o.t}</b>${o.d}`;tp.style.transform=`translate(${Math.max(110,Math.min(w-110,x))}px,${Math.max(110,y-18)}px) translate(-50%,-100%)`;tp.style.opacity=1}});if(S.ai<0)tp.style.opacity=0}
+loop();
+const P2=new Map();
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}P2.set(e.pointerId,e);S.drag=1;S.vel=0;S.idle=performance.now();el.classList.add('d','used');S.ai=-1;S.pin=0});
+cv.addEventListener('pointermove',e=>{const o=P2.get(e.pointerId);if(!o)return;S.idle=performance.now();
+if(P2.size==2){const a=[...P2.values()],d0=Math.hypot(a[0].clientX-a[1].clientX,a[0].clientY-a[1].clientY);P2.set(e.pointerId,e);const b=[...P2.values()];S.zt=cl(S.zt*Math.hypot(b[0].clientX-b[1].clientX,b[0].clientY-b[1].clientY)/(d0||1));return}
+const dx=(e.clientX-o.clientX)*.011;P2.set(e.pointerId,e);S.rt+=dx;S.vel=dx});
+const up=e=>{P2.delete(e.pointerId);if(!P2.size){S.drag=0;S.idle=performance.now();el.classList.remove('d')}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+el.addEventListener('wheel',e=>{e.preventDefault();S.zt=cl(S.zt*(e.deltaY<0?1.12:.89))},{passive:false});
+el.addEventListener('mouseover',e=>{const b=e.target.closest('.hs');if(b&&!S.pin)S.ai=+b.dataset.i});el.addEventListener('mouseout',e=>{if(e.target.closest('.hs')&&!S.pin)S.ai=-1});
+const reset=()=>{S.rt=Math.round(S.rot/TP)*TP;S.zt=1;S.ft=0;S.ai=-1;S.pin=0;$$('.th button').forEach(b=>b.classList.toggle('on',b.dataset.v=='front'));if(qv)qv.v='front'};
+el.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h){const i=+h.dataset.i;S.pin=S.pin&&S.ai==i?0:1;S.ai=S.pin?i:-1;return}
+const b=e.target.closest('[data-c]');if(!b){S.ai=-1;S.pin=0;return}const c=b.dataset.c;
+if(c=='a'){S.auto=!S.auto;b.classList.toggle('on',!!S.auto);S.idle=performance.now()}if(c=='i')S.zt=cl(S.zt*1.3);if(c=='o')S.zt=cl(S.zt/1.3);if(c=='r')reset();
+if(c=='f'){const on=el.classList.toggle('fs');try{if(on&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()}catch(_){}}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)el.classList.remove('fs')});addEventListener('keydown',e=>{if(e.key=='Escape')el.classList.remove('fs')});
+return{el,set,metal:apply,sync:cap,view(n){const base=Math.round(S.rot/TP)*TP;S.auto=0;el.querySelector('[data-c=a]').classList.remove('on');S.ai=-1;S.pin=0;
+if(n=='front'){S.rt=base;S.zt=1;S.ft=0}if(n=='side'){S.rt=base+Math.PI/2;S.zt=1.1;S.ft=0}if(n=='close'){S.rt=base+.45;S.zt=2.1;S.ft=1}
+qv.v=n;$$('.th button').forEach(b=>b.classList.toggle('on',b.dataset.v==n))}}})();
+// events
+document.addEventListener('click',e=>{const t=e.target.closest('button,[data-f],[data-q],a,.acc button,.th .im');if(!t)return;const d=t.dataset;
+if(d.w){const id=+d.w;wish=wish.includes(id)?wish.filter(x=>x!=id):[...wish,id];t.classList.toggle('on');t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');rc();if(qv)rq();toast(wish.includes(id)?'Saved to wishlist':'Removed from wishlist');return}
+if(d.a){add(+d.a,'y');open('#dr',1);return}
+if(d.q){const was=$('#sr').classList.contains('o');open('#sr',0);if(was)$('#ov').classList.remove('o');oq(+d.q);return}
+if(d.f!==undefined){F.c=+d.f;F.q='';rf();rg();$('#lk').classList.remove('o');if(t.tagName!='A')$('#shop').scrollIntoView();return}
+if(d.m){qv.m=d.m;V.metal(d.m);rq();return}if(d.s){qv.s=d.s;rq();return}if(d.v!==undefined){V.view(d.v);return}
+if(d.qp!==undefined){qv.q++;rq();return}if(d.qm!==undefined){qv.q=Math.max(1,qv.q-1);rq();return}
+if(d.cp!==undefined){cart[+d.cp].q++;rc();return}if(d.cm!==undefined){const i=cart[+d.cm];if(--i.q<1)cart.splice(+d.cm,1);rc();return}
+if(t.id=='qa'){add(qv.id,qv.m,qv.s,qv.q);t.innerHTML=I('chk')+' Added';gsap.fromTo(t,{scale:.94},{scale:1,duration:.5,ease:'back.out(3)'});setTimeout(()=>t.textContent='Add to Bag',1600);return}
+if(t.id=='qx'||t.id=='ov'){open('#qv',0);open('#dr',0);open('#sr',0);$('#ov').classList.remove('o');return}
+if(t.id=='bb'){open('#dr',1);return}if(t.id=='dx'){open('#dr',0);return}if(t.id=='bs'){open('#sr',1);setTimeout(()=>$('#si2').focus(),500);return}if(t.id=='sx'){open('#sr',0);return}
+if(t.id=='bw'){F.c=-1;F.q='';rg();const w=P.filter(p=>wish.includes(p.id));$('#pg').innerHTML=w.length?'':'<p>Your wishlist is empty. Tap the heart on any piece.</p>';if(w.length){F.q='';rg();$$('#pg .card').forEach(c=>{if(!wish.includes(+c.dataset.id))c.remove()})}$('#shop').scrollIntoView();return}
+if(t.id=='bur'){$('#lk').classList.toggle('o');return}if(t.id=='co'){toast('Checkout is a demo');return}
+if(t.matches('#lk a'))$('#lk').classList.remove('o');if(t.dataset.na!==undefined){F.c=-1;F.s='f';rf();rg()}
+const a=t.closest('.acc>div');if(a&&t.tagName=='BUTTON'){const o=a.classList.contains('open');$$('.acc>div').forEach(x=>x.classList.remove('open'));if(!o)a.classList.add('open')}});
+document.addEventListener('change',e=>{if(e.target.id=='so2'){F.s=e.target.value;rg()}});
+$('#si2').addEventListener('input',rs);
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){open('#qv',0);open('#dr',0);open('#sr',0);$('#ov').classList.remove('o')}});
+$('#nf').addEventListener('submit',e=>{e.preventDefault();const v=$('#em').value.trim(),m=$('#nm');if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)){m.textContent='Please enter a valid email address.';m.style.color='#b5523b';gsap.fromTo('#nf',{x:-8},{x:0,duration:.6,ease:'elastic.out(1,.3)'});return}m.textContent='Thank you — welcome to Maison Aurelle.';m.style.color='var(--gold)';$('#em').value=''});
+// accordion
+$('#ac').innerHTML=[['Philosophy','Quiet luxury: restrained forms, exceptional materials, and nothing that does not earn its place.'],['Craftsmanship','Over 40 hours of handwork per piece — from wax carving to stone setting to final polish.'],['Heritage','Founded in 1962 by Aurelle Mehta, our atelier still trains apprentices in the same methods today.']].map((x,i)=>`<div class="${i?'':'open'}"><button>${x[0]}<span class="pl">${I('plus')}</span></button><div class="b"><p>${x[1]}</p></div></div>`).join('');
+// testimonials
+const T=[['Sophia L.','The engagement ring arrived like a small work of art. She cried, then I did.',5],['Ananya R.','Impeccable finish and a service that felt personal. My Cordon bracelet goes everywhere.',5],['Marcus T.','Bought the Étoile earrings for our anniversary. The packaging alone was unforgettable.',5],['Isabelle D.','Heirloom quality, modern soul. I have already planned my next piece.',5]];let ti=0;
+function rt(){$('#ts').textContent='★'.repeat(T[ti][2]);$('#tq').textContent='“'+T[ti][1]+'”';$('#ta').textContent='— '+T[ti][0]+', Verified buyer';$('#td').innerHTML=T.map((_,i)=>`<button class="${i==ti?'on':''}" data-t="${i}" aria-label="Review ${i+1}"></button>`).join('');gsap.fromTo('#tq,#ts,#ta',{opacity:0,y:14},{opacity:1,y:0,duration:.8,stagger:.08})}
+$('#td').addEventListener('click',e=>{if(e.target.dataset.t){ti=+e.target.dataset.t;rt()}});setInterval(()=>{ti=(ti+1)%T.length;rt()},6000);rt();
+// scroll: nav, parallax, reveal, counters
+const nv=$('#nv');addEventListener('scroll',()=>{nv.classList.toggle('s',scrollY>60);if(scrollY<innerHeight)gsap.set('#ha',{yPercent:-50+scrollY/12,y:scrollY*.12})},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});$$('.rv').forEach((e,i)=>io.observe(e));
+const co=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const n=+en.target.dataset.n,o={v:0};gsap.to(o,{v:n,duration:2,ease:'power2.out',onUpdate:()=>en.target.textContent=Math.round(o.v).toLocaleString()+(n==60?'+':'')});co.unobserve(en.target)}}));$$('[data-n]').forEach(e=>co.observe(e));
+// cursor + magnetic
+if(matchMedia('(hover:hover)').matches){const a=gsap.quickTo('#cur','x',{duration:.1}),b=gsap.quickTo('#cur','y',{duration:.1}),c=gsap.quickTo('#cur2','x',{duration:.5,ease:'power3'}),d=gsap.quickTo('#cur2','y',{duration:.5,ease:'power3'});
+addEventListener('mousemove',e=>{a(e.clientX);b(e.clientY);c(e.clientX);d(e.clientY);$('#cur2').classList.toggle('h',!!e.target.closest('a,button,.cc,.card,.sri,.th .im,[data-q]'))});
+$$('.mag').forEach(m=>{m.addEventListener('mousemove',e=>{const r=m.getBoundingClientRect();gsap.to(m,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.4})});m.addEventListener('mouseleave',()=>gsap.to(m,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'}))})}
+// particles
+const cv=$('#pc'),cx=cv.getContext('2d');let W,H,pts=[];function rz(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}rz();addEventListener('resize',rz);
+for(let i=0;i<60;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,s:Math.random()*.0004+.0001,p:Math.random()*6});
+(function f(t){cx.clearRect(0,0,W,H);pts.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=1;const a=.35+.5*Math.sin(t/700+p.p);cx.fillStyle=`rgba(232,203,136,${a})`;cx.shadowColor='#e8cb88';cx.shadowBlur=8;cx.beginPath();cx.arc(p.x*W+Math.sin(t/2000+p.p)*14,p.y*H,p.r,0,7);cx.fill()});requestAnimationFrame(f)})(0);
+// loader + hero reveal
+const L=$('#ll');'AURELLE'.split('').forEach(c=>{L.insertAdjacentHTML('beforeend',`<span>${c}</span>`)});
+gsap.set('.hi',{yPercent:100,opacity:0});gsap.set('.eye.hi,.hero p.hi,.hero div.hi',{yPercent:0,y:20});
+gsap.timeline().to('#ll span',{opacity:1,y:0,stagger:.09,duration:.6,ease:'power2.out'}).to('#load',{yPercent:-100,duration:1.1,ease:'power4.inOut',delay:.5}).to('h1 .hi',{yPercent:0,opacity:1,stagger:.15,duration:1.2,ease:'power4.out'},'-=.4').to('.eye.hi,.hero p.hi,.hero div.hi',{y:0,opacity:1,stagger:.12,duration:.9,ease:'power3.out'},'-=.8').from('#ha',{opacity:0,scale:.9,duration:1.6,ease:'power3.out'},'-=1.4');
+rc();
+</script></body></html>
